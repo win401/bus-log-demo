@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #f4f4f5;
+  --surface-card: #ffffff;
+  --surface-muted: #e4e4e7;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --text: #18181b;
+  --text-muted: #71717a;
+}
+
+.dark {
+  --surface: #18181b;
+  --surface-card: #27272a;
+  --surface-muted: #3f3f46;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+}
+
+/* 텍스트 크기 설정 (접근성: 50~60대 기사님 대응) */
+html.font-scale-large { font-size: 115%; }
+html.font-scale-xlarge { font-size: 130%; }
+
+@layer base {
+  html {
+    @apply antialiased;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface text-zinc-900 dark:text-zinc-50 min-h-screen;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* 인터랙티브 요소에 iOS 네이티브 급 부드러운 전환 (네비 링크 제외) */
+  button, input, select, textarea, [role="button"] {
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  /* 카드·모달 등 컨테이너 전환 */
+  .card, [class*="rounded-xl"], [class*="rounded-2xl"] {
+    transition: box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-surface-card shadow-sm;
+  }
+}
